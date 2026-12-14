@@ -86,6 +86,25 @@ Development helper: `MouseBattery.exe --snapshot 45 [--charging] out.bmp`
 renders the widget to a bitmap without showing it, which is handy when changing
 the rendering code.
 
+## Releases (GitHub Actions)
+
+`.github/workflows/build-release.yml` builds the exe on every push and pull
+request and uploads it as a workflow artifact (`MouseBattery-win-x64-<sha>`).
+It publishes a GitHub release when you push a tag:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The release gets `MouseBattery.exe` and `SHA256SUMS.txt` attached, with
+auto-generated release notes. You can also start the workflow manually from the
+Actions tab and tick **Publish a GitHub release**.
+
+The workflow expects this folder to be the repository root. If `MouseBattery/`
+is a subfolder of a larger repo, move `.github/workflows/build-release.yml` to
+the repo root and add `working-directory: MouseBattery` to the build/verify
+steps (or prefix the paths with `MouseBattery/`).
 ## How it works
 
 ### Talking to the receiver

@@ -1,0 +1,9 @@
+# build output
+dist/
+
+# local compiler toolchain
+toolchain/
+
+# snapshot / scratch files
+*.bmp
+*.res
